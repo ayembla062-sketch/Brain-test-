@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe58a">
+<title>BRAIN TEST</title>
+<style>
+:root{--y:#ffe58a;--c:#ff6f61;--cream:#fff9ed;--ink:#433b35;--muted:#81766d;--green:#72b88a;--line:#f0e4d1}
+*{box-sizing:border-box}body{margin:0;background:#f5eddf;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select{font:inherit}button{border:0;cursor:pointer}
+#app{max-width:560px;min-height:100svh;margin:auto;background:linear-gradient(180deg,#fff3c5 0,#fff9ed 48%);padding:15px 15px 95px;position:relative;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}.logo{font-weight:1000;font-size:23px;letter-spacing:-1.2px}.logo span{color:var(--c)}.resources{display:flex;gap:5px}.resource{background:#fff;border-radius:20px;padding:7px 9px;font-weight:850;font-size:13px;box-shadow:0 3px 0 var(--line)}
+.screen{display:none}.screen.active{display:block}.hero{margin:20px 0 16px;padding:20px 16px 23px;background:var(--y);border:3px solid white;border-radius:27px;text-align:center;box-shadow:0 6px 0 #e9cf7e}.mascot{font-size:65px;animation:bob 2.1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px) rotate(4deg)}}h1{font-size:27px;line-height:1.1;margin:4px 0}.muted{color:var(--muted)}.small{font-size:12px}.primary{background:var(--c);color:white;font-weight:900;border-radius:16px;padding:13px 22px;box-shadow:0 4px 0 #d65349}.secondary{background:#fff0e9;color:#a7473e;border-radius:13px;padding:10px 13px;font-weight:800}.soft{background:white;border:2px solid var(--line);border-radius:14px;padding:10px 13px;font-weight:800;color:var(--ink)}.titleline{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin:18px 2px 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:white;border:2px solid transparent;border-radius:19px;padding:12px;text-align:left;box-shadow:0 4px 0 var(--line);min-height:110px;color:var(--ink)}.tile .emoji{font-size:33px;display:block}.tile strong{display:block;margin-top:3px}.tile small{color:var(--muted)}.tile.locked{opacity:.62;background:#f5f0e8}.card{background:white;border-radius:21px;padding:16px;box-shadow:0 4px 0 var(--line);margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.back{background:#fff;border-radius:13px;padding:9px 12px;font-weight:800;margin:8px 0}.progress{height:9px;background:#f0e6d5;border-radius:20px;overflow:hidden;margin:10px 0}.progress>i{display:block;height:100%;background:var(--c);width:0}.levelpath{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.leveldot{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center;font-weight:900}.leveldot.done{background:#e5f5e8;border-color:#a8d5b3}.leveldot.current{background:var(--y);border-color:#e4c35e}.leveldot:disabled{opacity:.45}.question{font-size:21px;font-weight:950;text-align:center;margin:14px 0}.scene{background:#fff2c5;border-radius:20px;padding:24px 10px;text-align:center;font-size:45px;margin:12px 0;min-height:110px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.answers{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.answer{background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 16px;font-weight:850}.answer.good{background:#e0f4e4;border-color:var(--green)}.answer.bad{background:#ffe2dd;border-color:var(--c)}.feedback{min-height:26px;text-align:center;font-weight:850;margin:10px 0;color:#b64b42}.hintbox{background:#fff8db;border-radius:14px;padding:11px;margin:8px 0;font-size:14px}.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.nav button{background:transparent;border-radius:12px;color:#776d62;font-weight:800;font-size:11px;padding:5px 0}.nav button b{display:block;font-size:21px}.nav button.active{background:#fff1c5;color:#514437}.wide{width:100%}.listrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.avatar{width:48px;height:48px;border-radius:16px;background:#fff1c5;display:grid;place-items:center;font-size:28px}.listrow .grow{flex:1}.badge{display:inline-block;background:#fff1c5;border-radius:20px;padding:4px 9px;font-size:12px;font-weight:800}.center{text-align:center}.big{font-size:42px}.input{width:100%;padding:12px;border:2px solid var(--line);border-radius:13px;background:white;margin:6px 0}.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.notice{background:#fff5d8;padding:11px;border-radius:13px;font-size:13px}.hidden{display:none!important}
+@media(min-width:560px){#app{box-shadow:0 0 30px #e8dcc8}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="logo">BRAIN <span>TEST</span></div><div class="resources"><div class="resource">⭐ <span id="stars">0</span></div><div class="resource">🪙 <span id="coins">100</span></div><div class="resource">❤️ <span id="lives">5</span></div></div></header>
+
+<section id="home" class="screen active">
+ <div class="hero"><div class="mascot">🧠</div><h1>Prêt à faire travailler<br>tes méninges ?</h1><p class="muted">Observe, réfléchis… et surprends-toi !</p><button class="primary" onclick="continueGame()">JOUER</button></div>
+ <div class="row"><div class="titleline" style="margin:8px 2px">🌍 Tes mondes</div><span class="badge" id="progressLabel">0 / 30 niveaux</span></div>
+ <div id="homeWorlds" class="grid"></div>
+ <div class="card row"><div><b>🎯 Défi du jour</b><div class="small muted">Un petit défi pour gagner des pièces.</div></div><button class="secondary" onclick="openDaily()">Jouer</button></div>
+ <div class="card row"><div><b>🎮 Mini-jeux</b><div class="small muted">Des jeux rapides, sans utiliser tes vies.</div></div><button class="secondary" onclick="show('minigames')">Découvrir</button></div>
+</section>
+
+<section id="worlds" class="screen"><button class="back" onclick="show('home')">← Accueil</button><div class="titleline">🌍 Carte des mondes</div><div id="worldGrid" class="grid"></div></section>
+<section id="map" class="screen"><button class="back" onclick="show('worlds')">← Mondes</button><div class="titleline"><span id="mapTitle">Maison</span><span id="mapCount" class="badge"></span></div><div class="progress"><i id="worldProgress"></i></div><div id="levelPath" class="levelpath"></div></section>
+
+<section id="game" class="screen">
+ <button class="back" onclick="show('map')">← Carte des niveaux</button>
+ <div class="card">
+  <div class="row"><b id="levelTitle">Maison • Niveau 1</b><span>❤️ <b id="gameLives">5</b></span></div>
+  <div class="progress"><i id="gameProgress"></i></div>
+  <div id="question" class="question"></div><div id="scene" class="scene"></div>
+  <div id="answers" class="answers"></div><div id="feedback" class="feedback"></div>
+  <div id="hintArea"></div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap"><button class="secondary" onclick="getHint()">💡 Indice</button><button class="soft" onclick="restartLevel()">↻ Recommencer</button></div>
+  <div id="nextArea" class="center hidden" style="margin-top:14px"><button class="primary" onclick="nextLevel()">Niveau suivant →</button></div>
+ </div>
+</section>
+
+<section id="shop" class="screen"><div class="titleline">🛍️ Boutique</div><div class="card center"><div class="big">💡</div><b>Indice supplémentaire</b><p class="muted small">Aide-toi pendant une énigme.</p><b>20 🪙</b><p><button class="primary" onclick="purchase('hint')">Acheter</button></p></div><div class="card center"><div class="big">❤️</div><b>Une vie</b><p class="muted small">Maximum : 5 vies.</p><b>30 🪙</b><p><button class="primary" onclick="purchase('life')">Acheter</button></p></div><div class="card center"><div class="big">🧢</div><b>Accessoire surprise</b><p class="muted small">Un accessoire décoratif pour ta collection.</p><b>50 🪙</b><p><button class="primary" onclick="purchase('accessory')">Acheter</button></p></div></section>
+
+<section id="collection" class="screen"><div class="titleline">🎒 Collection</div><div id="characters"></div><div class="card"><b>🏅 Tes statistiques</b><div class="row" style="margin-top:12px"><span>Niveaux terminés</span><b id="statLevels">0</b></div><div class="row"><span>Étoiles gagnées</span><b id="statStars">0</b></div><div class="row"><span>Pièces disponibles</span><b id="statCoins">100</b></div><div class="row"><span>Défis réussis</span><b id="statDaily">0</b></div></div></section>
+
+<section id="minigames" class="screen"><button class="back" onclick="show('home')">← Accueil</button><div class="titleline">🎮 Mini-jeux</div><div class="card"><div class="big center">⚡</div><h3 class="center">Réflexe éclair</h3><p class="center muted">Appuie sur le bouton dès qu'il devient vert. Tu as 10 secondes !</p><div class="center"><button id="reflexBtn" class="primary" onclick="reflexTap()">Commencer</button></div><div id="reflexResult" class="feedback"></div></div><div class="card"><div class="big center">🧠</div><h3 class="center">Mémoire express</h3><p class="center muted">Mémorise la suite puis reproduis-la.</p><div class="center"><button class="primary" onclick="memoryStart()">Jouer</button></div><div id="memoryArea" class="center"></div></div><div class="notice">Les mini-jeux n'utilisent pas les vies du mode principal. Les records sont enregistrés sur cet appareil.</div></section>
+
+<section id="profile" class="screen"><div class="titleline">👤 Profil du joueur</div><div class="card center"><div class="big">🙂</div><input id="nickname" class="input" maxlength="18" placeholder="Ton pseudonyme"><button class="primary" onclick="saveNick()">Enregistrer</button><p class="small muted">Profil local de cette version.</p></div><div class="card"><b>🔐 Compte et progression</b><p class="small muted">La progression de cette version est sauvegardée automatiquement sur cet appareil. La connexion Google/e-mail et la synchronisation entre téléphones nécessitent un service serveur qui sera ajouté dans une prochaine étape.</p><button class="secondary" onclick="exportSave()">Exporter ma sauvegarde</button> <button class="secondary" onclick="resetSave()">Réinitialiser</button></div><div class="card"><b>⚙️ Paramètres</b><label class="toggle">Musique <input id="musicToggle" type="checkbox" checked onchange="saveSettings()"></label><label class="toggle">Effets sonores <input id="soundToggle" type="checkbox" checked onchange="saveSettings()"></label><label class="toggle">Vibrations <input id="vibeToggle" type="checkbox" onchange="saveSettings()"></label><label class="toggle">Animations réduites <input id="reduceToggle" type="checkbox" onchange="saveSettings()"></label><label class="toggle">Langue <select id="language" onchange="saveSettings()"><option>Français</option><option>English</option><option>한국어</option><option>Español</option></select></label></div></section>
+
+<section id="result" class="screen"><div class="card center"><div class="big">🎉</div><h1>Bravo !</h1><p id="resultText">Niveau terminé !</p><p>⭐ +1 étoile &nbsp; 🪙 +10 pièces</p><button class="primary" onclick="nextLevel()">Continuer</button><p><button class="secondary" onclick="show('map')">Retour à la carte</button></p></div></section>
+</div>
+<nav class="nav">
+<button class="active" data-screen="home" onclick="show('home',this)"><b>🏠</b>Accueil</button>
+<button data-screen="worlds" onclick="show('worlds',this)"><b>🌍</b>Mondes</button>
+<button data-screen="shop" onclick="show('shop',this)"><b>🛍️</b>Boutique</button>
+<button data-screen="collection" onclick="show('collection',this)"><b>🎒</b>Collection</button>
+<button data-screen="profile" onclick="show('profile',this)"><b>👤</b>Profil</button>
+</nav>
+<script>
+const worlds=[
+ {name:'Maison',emoji:'🏠',desc:'Les premières surprises',music:'Joyeuse'},
+ {name:'École',emoji:'🏫',desc:'À toi de réfléchir',music:'Légère'},
+ {name:'Ville',emoji:'🏙️',desc:'Des énigmes partout',music:'Dynamique'},
+ {name:'Parc d’attractions',emoji:'🎡',desc:'Place au fun',music:'Festive'},
+ {name:'Forêt magique',emoji:'🪄',desc:'Un monde mystérieux',music:'Mystérieuse'},
+ {name:'Île',emoji:'🏝️',desc:'Direction le soleil',music:'Tropicale'}
+];
+// 5 authored puzzles per world; new sets can be added without changing the game engine.
+const puzzles=[
+[
+ ['Combien de pommes vois-tu ?','🍎 🍎 🍎',['2','3','4'],1,'Compte chaque pomme une seule fois.'],
+ ['Quel animal miaule ?','🐶 🐱 🐸',['Le chien','Le chat','La grenouille'],1,'C’est un animal qui aime souvent les siestes.'],
+ ['Quel objet sert à ouvrir une porte ?','🚪 🔑 🥄',['Une clé','Une cuillère','Un ballon'],0,'Il tient dans la main et entre dans la serrure.'],
+ ['Trouve le plus grand nombre.','8   3   12',['8','3','12'],2,'Compare les trois nombres.'],
+ ['Que faut-il faire avant de traverser ?','🚦 🚗 🚶',['Courir','Regarder des deux côtés','Fermer les yeux'],1,'La sécurité d’abord !']
+],
+[
+ ['Combien font 2 + 3 ?','✏️ 2 + 3 = ?',['4','5','6'],1,'Ajoute trois unités à deux.'],
+ ['Quel objet efface le crayon ?','📚 ✏️ 🧽',['Une éponge','Une gomme','Un livre'],1,'Il est souvent rose ou blanc.'],
+ ['Quelle forme a trois côtés ?','🔺 🔵 🟦',['Le cercle','Le carré','Le triangle'],2,'Regarde les coins.'],
+ ['Quel jour vient après lundi ?','📅',['Dimanche','Mardi','Vendredi'],1,'C’est le deuxième jour de la semaine scolaire.'],
+ ['Combien de crayons restent ? 4 crayons, tu en donnes 1.','✏️ ✏️ ✏️ ✏️',['2','3','5'],1,'Retire un crayon de quatre.']
+],
+[
+ ['Quel véhicule roule sur des rails ?','🚗 🚆 🚲',['Vélo','Train','Voiture'],1,'Il s’arrête en gare.'],
+ ['Combien de roues a un vélo classique ?','🚲',['1','2','4'],1,'Une devant, une derrière.'],
+ ['Quel feu signifie STOP ?','🚦',['Vert','Orange','Rouge'],2,'C’est la couleur du danger.'],
+ ['Quel endroit prête des livres ?','🏥 📚 🏦',['Bibliothèque','Hôpital','Banque'],0,'On y vient pour lire.'],
+ ['Quel moyen de transport vole ?','🚌 ✈️ 🚕',['Bus','Avion','Taxi'],1,'Il traverse le ciel.']
+],
+[
+ ['Quel manège tourne dans le ciel ?','🎡 🎠 🎢',['Grande roue','Carrousel','Montagnes russes'],0,'Il offre une vue de très haut.'],
+ ['Quel animal aime les carottes ?','🐰 🐧 🐢',['Lapin','Pingouin','Tortue'],0,'Ses longues oreilles le trahissent.'],
+ ['Combien de côtés a un carré ?','🟦',['3','4','5'],1,'Ils sont tous de la même longueur.'],
+ ['Quel objet protège de la pluie ?','☂️ 🕶️ 🧤',['Lunettes','Parapluie','Gants'],1,'On le tient au-dessus de sa tête.'],
+ ['Quelle attraction descend très vite ?','🎢',['Train fantôme','Montagnes russes','Grande roue'],1,'Ça monte, puis ça plonge !']
+],
+[
+ ['Quelle créature est légendaire ?','🦄 🐔 🐟',['Licorne','Poule','Poisson'],0,'Elle porte une corne magique.'],
+ ['Que donne une baguette magique ?','🪄',['Des sorts','Des devoirs','Des chaussures'],0,'Abracadabra !'],
+ ['Quelle couleur obtient-on avec bleu + jaune ?','🎨',['Vert','Rose','Noir'],0,'Pense aux feuilles des arbres.'],
+ ['Quel objet indique l’heure ?','⌚ 🥄 🧸',['Une montre','Une cuillère','Un ours en peluche'],0,'On le porte souvent au poignet.'],
+ ['Quel animal est associé aux hiboux ?','🦉',['La nuit','La plage','Le désert'],0,'Il est souvent réveillé quand il fait sombre.']
+],
+[
+ ['Quel animal vit dans la mer ?','🐬 🐪 🐓',['Dauphin','Chameau','Coq'],0,'Il nage et remonte respirer.'],
+ ['Quel fruit pousse sur un palmier ?','🥥 🍓 🍇',['Fraise','Noix de coco','Raisin'],1,'Sa coque est dure et fibreuse.'],
+ ['Que porte-t-on aux pieds sur le sable chaud ?','👟 🧤 🧦',['Des chaussures','Des gants','Des chaussettes'],0,'Elles protègent les pieds.'],
+ ['Quel est le contraire de mouillé ?','💧',['Sec','Froid','Lourd'],0,'Le soleil aide à le devenir.'],
+ ['Quel objet flotte pour aider à nager ?','🛟 🪨 📦',['Bouée','Pierre','Boîte'],0,'Elle est souvent ronde et colorée.']
+]
+];
+const defaultSave={coins:100,stars:0,lives:5,completed:[],hints:[],accessories:[],daily:0,nickname:'Joueur',lastLife:Date.now(),records:{},settings:{music:true,sound:true,vibe:false,reduce:false,language:'Français'}};
+let data=load(),currentWorld=0,currentLevel=0,solved=false,hintStage=0,reflexReady=false,reflexScore=0,reflexTimer=null,memorySeq=[],memoryInput=[],memoryActive=false;
+function load(){try{return {...defaultSave,...JSON.parse(localStorage.getItem('brainTestSave')||'{}')}}catch(e){return structuredClone(defaultSave)}}
+function save(){localStorage.setItem('brainTestSave',JSON.stringify(data));updateUI()}
+function completedCount(){return data.completed.length}
+function isDone(w,l){return data.completed.includes(w*5+l)}
+function unlocked(w,l){if(w===0&&l===0)return true;return isDone(w,l-1)||(l===0&&w>0&&isDone(w-1,4))}
+function updateUI(){document.getElementById('coins').textContent=data.coins;document.getElementById('stars').textContent=data.stars;document.getElementById('lives').textContent=data.lives;document.getElementById('progressLabel').textContent=completedCount()+' / 30 niveaux';document.getElementById('statLevels').textContent=completedCount();document.getElementById('statStars').textContent=data.stars;document.getElementById('statCoins').textContent=data.coins;document.getElementById('statDaily').textContent=data.daily;document.getElementById('nickname').value=data.nickname;document.getElementById('musicToggle').checked=data.settings.music;document.getElementById('soundToggle').checked=data.settings.sound;document.getElementById('vibeToggle').checked=data.settings.vibe;document.getElementById('reduceToggle').checked=data.settings.reduce;document.getElementById('language').value=data.settings.language;renderCharacters()}
+function show(id,btn){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{const b=document.querySelector(`[data-screen="${id}"]`);if(b)b.classList.add('active')}updateUI()}
+function worldCards(){return worlds.map((w,i)=>{let done=Array.from({length:5},(_,l)=>isDone(i,l)).filter(Boolean).length;let open=i===0||isDone(i-1,4);return `<button class="tile ${open?'':'locked'}" onclick="${open?`openWorld(${i})`:`lockedWorld()`}"><span class="emoji">${w.emoji}</span><strong>${w.name} ${open?'':'🔒'}</strong><small>${done}/5 niveaux • ${w.desc}</small></button>`}).join('')}
+function renderWorlds(){document.getElementById('homeWorlds').innerHTML=worldCards();document.getElementById('worldGrid').innerHTML=worldCards()}
+function openWorld(i){currentWorld=i;document.getElementById('mapTitle').textContent=worlds[i].emoji+' '+worlds[i].name;let n=Array.from({length:5},(_,l)=>isDone(i,l)).filter(Boolean).length;document.getElementById('mapCount').textContent=n+'/5';document.getElementById('worldProgress').style.width=(n*20)+'%';document.getElementById('levelPath').innerHTML=puzzles[i].map((p,l)=>`<button class="leveldot ${isDone(i,l)?'done':unlocked(i,l)?'current':''}" ${unlocked(i,l)?`onclick="startLevel(${i},${l})"`:'disabled'}>${isDone(i,l)?'⭐':unlocked(i,l)?'▶':'🔒'}<br>${l+1}</button>`).join('');show('map')}
+function lockedWorld(){alert('Termine le monde précédent pour débloquer celui-ci !')}
+function continueGame(){let w=0,l=0;for(let i=0;i<6;i++){for(let j=0;j<5;j++){if(unlocked(i,j)&&!isDone(i,j)){w=i;l=j;startLevel(w,l);return}}}openWorld(5)}
+function startLevel(w,l){if(data.lives<=0){alert('Tu n’as plus de vies. Une vie revient toutes les 30 minutes.');return}currentWorld=w;currentLevel=l;solved=false;hintStage=0;let p=puzzles[w][l];document.getElementById('levelTitle').textContent=worlds[w].name+' • Niveau '+(l+1);document.getElementById('gameProgress').style.width=((l/5)*100)+'%';document.getElementById('gameLives').textContent=data.lives;document.getElementById('question').textContent=p[0];document.getElementById('scene').textContent=p[1];document.getElementById('feedback').textContent='';document.getElementById('hintArea').innerHTML='';document.getElementById('nextArea').classList.add('hidden');document.getElementById('answers').innerHTML=p[2].map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i},this)">${a}</button>`).join('');show('game')}
+function chooseAnswer(i,btn){if(solved)return;let p=puzzles[currentWorld][currentLevel];if(i===p[3]){solved=true;btn.classList.add('good');document.querySelectorAll('.answer').forEach(b=>b.disabled=true);document.getElementById('feedback').textContent='🎉 Bravo ! Tu as trouvé !';if(!isDone(currentWorld,currentLevel)){data.completed.push(currentWorld*5+currentLevel);data.stars+=hintStage===0?3:hintStage===1?2:1;data.coins+=10}save();document.getElementById('nextArea').classList.remove('hidden');}else{btn.classList.add('bad');data.lives=Math.max(0,data.lives-1);document.getElementById('gameLives').textContent=data.lives;document.getElementById('feedback').textContent='Oups ! Essaie encore.';save();if(data.lives===0)document.getElementById('feedback').textContent='Plus de vies ! Reviens après la recharge.'}}
+function getHint(){if(solved)return;if(hintStage>=3){document.getElementById('hintArea').innerHTML='<div class="hintbox">Tu as déjà utilisé les trois indices de ce niveau.</div>';return}if(hintStage>0){if(data.coins<20){document.getElementById('hintArea').innerHTML='<div class="hintbox">Il te faut 20 pièces pour cet indice supplémentaire.</div>';return}data.coins-=20}hintStage++;let p=puzzles[currentWorld][currentLevel];let msg=hintStage===1?p[4]:hintStage===2?'Observe bien les éléments et élimine les réponses qui ne correspondent pas.':'La bonne réponse est : '+p[2][p[3]];document.getElementById('hintArea').innerHTML=`<div class="hintbox">💡 Indice ${hintStage}/3 : ${msg}</div>`;save()}
+function restartLevel(){startLevel(currentWorld,currentLevel)}
+function nextLevel(){let w=currentWorld,l=currentLevel+1;if(l>=5){if(w<5&&isDone(w,4)){openWorld(w+1);return}show('home');return}startLevel(w,l)}
+function purchase(type){let cost=type==='hint'?20:type==='life'?30:50;if(data.coins<cost){alert('Pas assez de pièces !');return}if(type==='life'&&data.lives>=5){alert('Tu as déjà 5 vies !');return}data.coins-=cost;if(type==='life')data.lives++;if(type==='accessory'){data.accessories.push('🎀');}if(type==='hint')alert('Indice supplémentaire acheté. Utilise le bouton Indice pendant un niveau.');save()}
+function renderCharacters(){let chars=[['🐱','Mimi','Personnage de départ',true],['🐸','Froggy','À débloquer avec 80 pièces',data.accessories.includes('Froggy')],['🦊','Foxy','À débloquer avec 120 pièces',data.accessories.includes('Foxy')]];document.getElementById('characters').innerHTML=chars.map((c,i)=>`<div class="card listrow"><div class="avatar">${c[0]}</div><div class="grow"><b>${c[1]}</b><div class="small muted">${c[2]}</div></div>${i===0||c[3]?'<span class="badge">Obtenu</span>':`<button class="secondary" onclick="unlockChar('${c[1]}',${i===1?80:120})">Débloquer</button>`}</div>`).join('')+(data.accessories.length?'<div class="card">Accessoires obtenus : '+data.accessories.join(' ')+'</div>':'')}
+function unlockChar(name,cost){if(data.coins<cost){alert('Pas assez de pièces !');return}data.coins-=cost;data.accessories.push(name);save()}
+function openDaily(){let today=new Date().toDateString();if(data.dailyDate===today){alert('Défi du jour déjà terminé. Reviens demain !');return}let answer=prompt('Défi du jour : combien font 7 + 5 ?');if(answer===null)return;if(answer.trim()==='12'){data.dailyDate=today;data.daily++;data.coins+=25;data.stars++;save();alert('Bravo ! +25 pièces et +1 étoile.')}else alert('Pas tout à fait. La réponse était 12.')}
+function reflexTap(){let b=document.getElementById('reflexBtn'),r=document.getElementById('reflexResult');if(b.dataset.state==='wait'){clearTimeout(reflexTimer);b.dataset.state='ready';b.textContent='TROP TÔT ! Réessayer';b.style.background='var(--c)';r.textContent='Attends le signal vert.';return}if(b.dataset.state==='go'){let t=Date.now()-Number(b.dataset.start);b.dataset.state='done';b.textContent='Rejouer';b.style.background='var(--c)';r.textContent='Ton temps : '+t+' ms';data.records.reflex=Math.min(data.records.reflex||99999,t);data.coins+=Math.max(1,Math.floor(1000/Math.max(t,200)));save();return}b.dataset.state='wait';b.textContent='Attends…';b.style.background='#e7b8a9';r.textContent='Ne touche pas encore !';reflexTimer=setTimeout(()=>{b.dataset.state='go';b.dataset.start=Date.now();b.textContent='MAINTENANT !';b.style.background='var(--green)'},1200+Math.random()*2500)}
+function memoryStart(){memorySeq=Array.from({length:4},()=>Math.floor(Math.random()*4));memoryInput=[];memoryActive=false;let area=document.getElementById('memoryArea');area.innerHTML='<p>Mémorise : '+memorySeq.map(x=>['🔴','🔵','🟡','🟢'][x]).join(' ')+'</p><button class="secondary" onclick="memoryReady()">J’ai mémorisé</button>'}
+function memoryReady(){memoryActive=true;memoryInput=[];let area=document.getElementById('memoryArea');area.innerHTML='<p>Reproduis la suite :</p>'+['🔴','🔵','🟡','🟢'].map((x,i)=>`<button class="answer" onclick="memoryPick(${i})">${x}</button>`).join('')+'<p id="memoryFeedback"></p>'}
+function memoryPick(i){if(!memoryActive)return;memoryInput.push(i);if(memoryInput.length===memorySeq.length){memoryActive=false;let ok=memoryInput.every((x,j)=>x===memorySeq[j]);document.getElementById('memoryFeedback').textContent=ok?'Bravo ! +15 pièces':'Raté ! Réessaie.';if(ok){data.coins+=15;data.records.memory=(data.records.memory||0)+1;save()}}}
+function saveNick(){data.nickname=document.getElementById('nickname').value.trim()||'Joueur';save();alert('Pseudonyme enregistré.')}
+function saveSettings(){data.settings={music:musicToggle.checked,sound:soundToggle.checked,vibe:vibeToggle.checked,reduce:reduceToggle.checked,language:language.value};save()}
+function exportSave(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='brain-test-sauvegarde.json';a.click();URL.revokeObjectURL(url)}
+function resetSave(){if(confirm('Effacer toute la progression enregistrée sur cet appareil ?')){localStorage.removeItem('brainTestSave');data=load();save();show('home')}}
+function regenLives(){let now=Date.now(),elapsed=Math.floor((now-(data.lastLife||now))/1800000);if(elapsed>0&&data.lives<5){data.lives=Math.min(5,data.lives+elapsed);data.lastLife+=elapsed*1800000;save()}else if(!data.lastLife){data.lastLife=now;save()}}
+renderWorlds();updateUI();regenLives();setInterval(regenLives,60000);
+</script>
+</body></html>
